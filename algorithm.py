@@ -28,8 +28,7 @@ def threshold_algorithm(dataframe: pd.DataFrame, top_k: int, columns: list, asce
     print(result)
 
 
-dataframe = pd.read_csv('./files/car_data_1.csv', dtype='Int64')
-columns = ['rok_vyroby', 'najete_kilometry']
-col = dataframe['rok_vyroby'].sort_values(ascending=False)
-threshold_algorithm(dataframe, 12, ['rok_vyroby', 'najete_kilometry'], False, np.min)
+dataframe = pd.read_csv('./files/MOCK_DATA.csv', dtype='Int64')
+columns = ['rok_vyroby', 'najete_kilometry', 'cena']
+threshold_algorithm(dataframe, 10, ['rok_vyroby', 'najete_kilometry'], False, np.min)
  
