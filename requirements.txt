@@ -92,6 +92,7 @@ rich==13.3.5
 SecretStorage==3.3.1
 six==1.16.0
 smmap==5.0.0
+streamlit==1.22.0
 systemd-python==234
 tenacity==8.2.2
 toml==0.10.2
