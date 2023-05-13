@@ -36,6 +36,6 @@ def threshold_algorithm(
     print(result)
 
 
-dataframe = pd.read_csv("./files/MOCK_DATA.csv", dtype="Int64")
+dataframe = pd.read_csv("./files/car_data_1.csv", dtype="Int64")
 columns = ["rok_vyroby", "najete_kilometry", "cena"]
-threshold_algorithm(dataframe, 10, ["rok_vyroby", "najete_kilometry"], False, np.min)
+threshold_algorithm(dataframe, 5, ["rok_vyroby", "najete_kilometry"], False, np.min)
