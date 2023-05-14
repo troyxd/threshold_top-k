@@ -90,8 +90,6 @@ def show_search_results(
     )
     container_naive.caption(f"Time elapsed: {stop_time - start_time:.4f} seconds")
 
-    st.balloons()
-
 
 @st.cache_data
 def normalize_dataframe(df, sort_dict):
@@ -115,7 +113,7 @@ def normalize_dataframe(df, sort_dict):
 
 def columns_selected(columns_dict: dict, df: pd.DataFrame):
     df_normalized = normalize_dataframe(df, columns_dict)
-    st.header("Select atributtes for the search")
+    st.header("Select parameters for the search")
     container_top_k, container_aggr_func = st.columns(2)
     container_top_k.subheader("Number of top objects:")
     selected_top_k = container_top_k.number_input(
@@ -124,10 +122,10 @@ def columns_selected(columns_dict: dict, df: pd.DataFrame):
 
     container_aggr_func.subheader("Aggregation function:")
     aggr_functions = {
-        "min": np.min,
-        "max": np.max,
         "average": np.average,
         "sum": np.sum,
+        "min": np.min,
+        "max": np.max,
     }
     selected_aggr_func = container_aggr_func.selectbox(" ", aggr_functions.keys())
 
@@ -186,7 +184,7 @@ def main():
     options = ["<no file selected>"]
     options.extend(data_files)
 
-    st.set_page_config(page_title="BI-VWM - Projekt", page_icon=":sunglasses:")
+    st.set_page_config(page_title="BI-VWM - Projekt")
     st.title("Threshold top-k operator")
     st.header("Select a file to load")
     selected_file = st.selectbox(" ", options)
